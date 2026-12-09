@@ -1,12 +1,31 @@
 #include "engine.h"
 
 int draw_actor(Actor *actor) {
-    mvprintw(1, 0, "STR: %d", actor->stats.strength);
-    mvprintw(2, 0, "INT: %d", actor->stats.intelligence);
-    mvprintw(3, 0, "WIS: %d", actor->stats.wisdom);
-    mvprintw(4, 0, "DEX: %d", actor->stats.dexterity);
-    mvprintw(5, 0, "CON: %d", actor->stats.constitution);
-    mvprintw(6, 0, "CHA: %d", actor->stats.charisma);
+    int stat_x, stat_y;
+
+    stat_x = 1;
+    stat_y = 0;
+
+    mvprintw(stat_y, stat_x, "Stats");
+    mvprintw(stat_y + 1, stat_x + 1, "STR: %d", actor->stats[STRENGTH]);
+    mvprintw(stat_y + 2, stat_x + 1, "INT: %d", actor->stats[INTELLIGENCE]);
+    mvprintw(stat_y + 3, stat_x + 1, "WIS: %d", actor->stats[WISDOM]);
+    mvprintw(stat_y + 4, stat_x + 1, "DEX: %d", actor->stats[DEXTERITY]);
+    mvprintw(stat_y + 5, stat_x + 1, "CON: %d", actor->stats[CONSTITUTION]);
+    mvprintw(stat_y + 6, stat_x + 1, "CHA: %d", actor->stats[CHARISMA]);
+
+    // Draw the mods
+    for (int i = 0; i < 6; i++) {
+        if (actor->mods[i] < 0) {
+            attrset(COLOR_PAIR(CP_RED) | A_BOLD);
+            mvprintw(stat_y + 1 + i, stat_x + 9, "%d", actor->mods[i]);
+            attrset(COLOR_PAIR(CP_WHITE));
+        } else if (actor->mods[i] > 0) {
+            attrset(COLOR_PAIR(CP_GREEN) | A_BOLD);
+            mvprintw(stat_y + 1 + i, stat_x + 9, "+%d", actor->mods[i]);
+            attrset(COLOR_PAIR(CP_WHITE));
+        }
+    }
 
 
     return 0;

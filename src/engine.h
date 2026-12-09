@@ -4,22 +4,34 @@
 #include <curses.h>
 #include <stdint.h>
 
+
 enum EngineState {
     GAME,
     QUIT,
 };
 
-typedef struct {
-    uint8_t strength;
-    uint8_t intelligence;
-    uint8_t wisdom;
-    uint8_t dexterity;
-    uint8_t constitution;
-    uint8_t charisma;
-} Stats;
+enum ColorPairs {
+    CP_WHITE,
+    CP_RED,
+    CP_GREEN,
+    CP_YELLOW,
+    CP_BLUE,
+    CP_MAGENTA,
+    CP_CYAN
+};
+
+enum Stats {
+    STRENGTH,
+    INTELLIGENCE,
+    WISDOM,
+    DEXTERITY,
+    CONSTITUTION,
+    CHARISMA
+};
 
 typedef struct {
-    Stats stats;
+    uint8_t stats[6];
+    int8_t mods[6];
 } Actor;
 
 typedef struct {
@@ -38,6 +50,7 @@ int context_destroy(Context *ctx);
 int draw_actor(Actor *actor);
 
 int actor_gen(Actor *actor);
+int actor_populate_mods(Actor *actor);
 
 int util_dice(char* roll);
 
