@@ -29,9 +29,19 @@ enum Stats {
     CHARISMA
 };
 
+enum Race {
+    DWARF,
+    ELF,
+    HALFLING,
+    HUMAN
+};
+
 typedef struct {
+    char name[16];
     uint8_t stats[6];
     int8_t mods[6];
+
+    enum Race race;
 } Actor;
 
 typedef struct {
@@ -50,7 +60,6 @@ int context_destroy(Context *ctx);
 int draw_actor(Actor *actor);
 
 int actor_gen(Actor *actor);
-int actor_populate_mods(Actor *actor);
 
 int util_dice(char* roll);
 

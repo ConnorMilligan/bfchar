@@ -1,10 +1,23 @@
 #include "engine.h"
 
+static char *race[] = {
+    "Dwarf",
+    "Elf",
+    "Halfling",
+    "Human"
+};
+
 int draw_actor(Actor *actor) {
     int stat_x, stat_y;
 
     stat_x = 1;
-    stat_y = 0;
+    stat_y = 4;
+
+    attrset(A_BOLD);
+    mvaddstr(1, 1, actor->name);
+    attrset(COLOR_PAIR(CP_WHITE));
+
+    mvaddstr(2, 1, race[actor->race]);
 
     mvprintw(stat_y, stat_x, "Stats");
     mvprintw(stat_y + 1, stat_x + 1, "STR: %d", actor->stats[STRENGTH]);
