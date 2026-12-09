@@ -1,11 +1,11 @@
-# tavern
+# bfchar
 
 ## Quick start
 
 ```sh
 cmake -B build
 cmake --build build
-./build/tavern
+./build/bfchar
 ```
 
 This uses the default backend: `vt` (runs in a terminal) on Linux, macOS and BSD, and `wincon` (Windows console) on Windows.
@@ -39,5 +39,5 @@ Use a separate build directory for each backend, or delete `build/` before switc
 | Option                                   | Default      | Meaning                                                    |
 |------------------------------------------|--------------|------------------------------------------------------------|
 | `PDC_BACKEND`                            | `vt`/`wincon`| Which backend to build (see above)                         |
-| `PDC_WIDE`                               | `ON`         | Wide-character and UTF-8 support. Turn it off if `sdl2` can't find SDL2_ttf. |
+| `PDC_WIDE`                               | `OFF`         | Wide-character and UTF-8 support. Turn it off if `sdl2` can't find SDL2_ttf. |
 | `FETCHCONTENT_SOURCE_DIR_PDCURSESMOD`    | unset        | Path to a local PDCursesMod copy, used instead of downloading |

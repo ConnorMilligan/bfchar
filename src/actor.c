@@ -8,5 +8,5 @@ int actor_gen(Actor *actor) {
     actor->stats.constitution = util_dice("3d6");
     actor->stats.charisma = util_dice("3d6");
 
-    printf("%d\n%d\n%d\n%d\n%d\n%d\n\n", actor->stats.strength, actor->stats.intelligence, actor->stats.wisdom, actor->stats.dexterity, actor->stats.constitution, actor->stats.charisma);
+    //printf("%d\n%d\n%d\n%d\n%d\n%d\n\n", actor->stats.strength, actor->stats.intelligence, actor->stats.wisdom, actor->stats.dexterity, actor->stats.constitution, actor->stats.charisma);
 }
