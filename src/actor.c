@@ -3,12 +3,43 @@
 #include <string.h>
 #include <stdlib.h>
 
+// Heights in cm
+static Range heights[] = {
+    {140, 150}, // Small
+    {150, 160}, // Short
+    {160, 170}, // Average
+    {170, 180}, // Tall
+    {180, 190}  // Towering
+};
+
+// weights in kg
+static Range weights[] = {
+    {45, 55},  // Svelte
+    {55, 65},  // Thin
+    {65, 80},  // Normal
+    {80, 90},  // Plump
+    {90, 100}, // Portly
+};
+
+static float gender_factor[] = {
+    1.0, // Neut
+    1.2, // Masc
+    0.8  // Fem
+};
+
+static float race_factor[] = {
+    0.6, // Dwarf
+    1.4, // Elf
+    0.5, // Halfling
+    1.0  // Human
+};
+
 static int actor_populate_mods(Actor *actor);
 static int actor_gen_race(Actor *actor);
 static int actor_gen_class(Actor *actor);
 static bool actor_race_valid(Actor *actor, enum Race race);
 static bool actor_class_valid(Actor *actor, enum Class class);
-
+static int actor_gen_body(Actor *actor);
 
 int actor_gen(Actor *actor) {
     strcpy(actor->name, "Actor");
@@ -21,6 +52,7 @@ int actor_gen(Actor *actor) {
 
     actor_gen_race(actor);
     actor_gen_class(actor);
+    actor_gen_body(actor);
 
     return 0;
 }
@@ -118,3 +150,33 @@ static bool actor_class_valid(Actor *actor, enum Class class) {
             return false;
     }
 }
+
+static int actor_gen_body(Actor *actor) {
+    // First determine height.
+    actor->height = rand() % 4;
+
+    // Find a height within a range
+    actor->height_num = rand() % 
+        (heights[actor->height].max - heights[actor->height].min - 1) 
+        + heights[actor->height].min;
+
+    // Now apply the factors
+    actor->height_num = actor->height_num
+        * gender_factor[actor->gender]
+        * race_factor[actor->race];
+    
+    // Same for weight
+    actor->weight = rand() % 4;
+
+    actor->weight_num = rand() % 
+        (weights[actor->weight].max - weights[actor->weight].min - 1) 
+        + weights[actor->weight].min;
+
+    // Now apply the factors
+    actor->weight_num = actor->weight_num
+        * gender_factor[actor->gender]
+        * race_factor[actor->race];
+    
+    return 0;
+}
+

@@ -30,9 +30,9 @@ enum Stats {
 };
 
 enum Gender {
+    NEUT,
     MASC,
     FEM,
-    NEUT
 };
 
 enum Race {
@@ -50,6 +50,27 @@ enum Class {
     ADVENTURER
 };
 
+enum Heights {
+    SMALL,
+    SHORT,
+    AVERAGE,
+    TALL,
+    TOWERING
+};
+
+enum Weights {
+    SVELTE,
+    THIN,
+    NORMAL,
+    PLUMP,
+    PORTLY
+};
+
+typedef struct {
+    int min;
+    int max;
+} Range;
+
 typedef struct {
     char name[16];
     uint8_t stats[6];
@@ -58,6 +79,11 @@ typedef struct {
     enum Gender gender;
     enum Race race;
     enum Class class;
+
+    enum Heights height;
+    enum Weights weight;
+    uint16_t height_num;
+    uint16_t weight_num;
 } Actor;
 
 typedef struct {
