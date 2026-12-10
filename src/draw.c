@@ -1,6 +1,18 @@
 #include "engine.h"
 
-#include <stdio.h>
+static char *pronoun[] = {
+    "They",
+    "Their",
+    "He",
+    "His",
+    "She",
+    "Her",
+};
+
+static char *subject_tense[] = {
+    "is",
+    "are"
+};
 
 static char *race[] = {
     "Dwarf",
@@ -19,8 +31,9 @@ static char *class[] = {
 
 int draw_actor(Actor *actor) {
     int stat_x, stat_y;
-    char buffer[256];
+    int bio_x, bio_y;
 
+    // STAT DRAWING
     stat_x = 1;
     stat_y = 4;
 
@@ -50,6 +63,15 @@ int draw_actor(Actor *actor) {
             attrset(COLOR_PAIR(CP_WHITE));
         }
     }
+
+    // BIO DRAWING
+    bio_x = 20;
+    bio_y = 5;
+
+    mvprintw(bio_y, bio_x, "%s %s a %s.", 
+        pronoun[actor->gender * 2], 
+        subject_tense[actor->gender ? 0 : 1],
+        race[actor->race]);
 
     return 0;
 }

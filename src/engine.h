@@ -29,6 +29,12 @@ enum Stats {
     CHARISMA
 };
 
+enum Gender {
+    MASC,
+    FEM,
+    NEUT
+};
+
 enum Race {
     DWARF,
     ELF,
@@ -49,6 +55,7 @@ typedef struct {
     uint8_t stats[6];
     int8_t mods[6];
 
+    enum Gender gender;
     enum Race race;
     enum Class class;
 } Actor;

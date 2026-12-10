@@ -1,0 +1,4 @@
+- [x] gender
+- [ ] height
+- [ ] weight
+- [ ] hair

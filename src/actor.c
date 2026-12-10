@@ -16,8 +16,9 @@ int actor_gen(Actor *actor) {
     for (int i = 0; i < 6; i++) {
         actor->stats[i] = util_dice("3d6");
     }
-
     actor_populate_mods(actor);
+    actor->gender = rand() % 3;
+
     actor_gen_race(actor);
     actor_gen_class(actor);
 
