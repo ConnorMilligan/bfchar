@@ -1,5 +1,7 @@
 #include "engine.h"
 
+#include <stdio.h>
+
 static char *race[] = {
     "Dwarf",
     "Elf",
@@ -7,8 +9,17 @@ static char *race[] = {
     "Human"
 };
 
+static char *class[] = {
+    "Cleric",
+    "Fighter",
+    "Mage",
+    "Thief",
+    "Adventurer"
+};
+
 int draw_actor(Actor *actor) {
     int stat_x, stat_y;
+    char buffer[256];
 
     stat_x = 1;
     stat_y = 4;
@@ -17,9 +28,9 @@ int draw_actor(Actor *actor) {
     mvaddstr(1, 1, actor->name);
     attrset(COLOR_PAIR(CP_WHITE));
 
-    mvaddstr(2, 1, race[actor->race]);
+    mvprintw(3, 1, "%s %s", race[actor->race], class[actor->class]);
 
-    mvprintw(stat_y, stat_x, "Stats");
+    (stat_y, stat_x, "Stats");
     mvprintw(stat_y + 1, stat_x + 1, "STR: %d", actor->stats[STRENGTH]);
     mvprintw(stat_y + 2, stat_x + 1, "INT: %d", actor->stats[INTELLIGENCE]);
     mvprintw(stat_y + 3, stat_x + 1, "WIS: %d", actor->stats[WISDOM]);
@@ -39,7 +50,6 @@ int draw_actor(Actor *actor) {
             attrset(COLOR_PAIR(CP_WHITE));
         }
     }
-
 
     return 0;
 }

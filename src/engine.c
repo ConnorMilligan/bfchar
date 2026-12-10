@@ -40,8 +40,10 @@ int engine_update(Context *ctx) {
     if (c == 'q') {
         ctx->state = QUIT;
     } else {
-        draw_actor(&ctx->actor);
+
         actor_gen(&ctx->actor);
+        draw_actor(&ctx->actor);
+
     }
 
     return 0;

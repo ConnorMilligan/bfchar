@@ -5,6 +5,10 @@
 
 static int actor_populate_mods(Actor *actor);
 static int actor_gen_race(Actor *actor);
+static int actor_gen_class(Actor *actor);
+static bool actor_race_valid(Actor *actor, enum Race race);
+static bool actor_class_valid(Actor *actor, enum Class class);
+
 
 int actor_gen(Actor *actor) {
     strcpy(actor->name, "Actor");
@@ -15,6 +19,7 @@ int actor_gen(Actor *actor) {
 
     actor_populate_mods(actor);
     actor_gen_race(actor);
+    actor_gen_class(actor);
 
     return 0;
 }
@@ -42,43 +47,73 @@ static int actor_populate_mods(Actor *actor) {
 }
 
 static int actor_gen_race(Actor *actor) {
-    int race;
+    enum Race race;
 
     for (;;) {
         race = (rand() % 4);
 
-        switch (race) {
-            case DWARF:
-                if (actor->stats[CONSTITUTION] > 9 &&
-                    actor->stats[CHARISMA]     < 17) {
-                        actor->race = DWARF;
-                        return 0;
-                    }
-                break;
-
-            case ELF:
-                if (actor->stats[INTELLIGENCE] > 9 &&
-                    actor->stats[CONSTITUTION] < 17) {
-                        actor->race = ELF;
-                        return 0;
-                }
-                break;
-
-            case HALFLING:
-                if (actor->stats[DEXTERITY] > 9 &&
-                    actor->stats[STRENGTH]  < 17) {
-                        actor->race = HALFLING;
-                        return 0;
-                }
-                break;
-    
-            // Default case is Human
-            default:
-                actor->race = HUMAN;
-                return 0;
-                break;
+        if (actor_race_valid(actor, race)) {
+            actor->race = race;
+            return 0;
         }
     }
 
     return 1;
+}
+
+static int actor_gen_class(Actor *actor) {
+    enum Class class;
+    uint8_t count;
+
+    for (;;) {
+        class = (rand() % 4);
+        count++;
+
+        // Emergency case if all classes are invalid
+        if (count > 8) {
+            actor->class = ADVENTURER;
+            return 0;
+        }
+
+        if (actor_class_valid(actor, class)) {
+            actor->class = class;
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+static bool actor_race_valid(Actor *actor, enum Race race) {
+    switch (race) {
+        case DWARF:
+            return (actor->stats[CONSTITUTION] > 9 &&
+                actor->stats[CHARISMA] < 17);
+        case ELF:
+            return (actor->stats[INTELLIGENCE] > 9 &&
+                actor->stats[CONSTITUTION] < 17);
+        case HALFLING:
+            return (actor->stats[DEXTERITY] > 9 &&
+                actor->stats[STRENGTH] < 17);
+        // Human default
+        default:
+            return true;
+    }
+}
+
+static bool actor_class_valid(Actor *actor, enum Class class) {
+    switch (class) {
+        case CLERIC:
+            return (actor->stats[WISDOM] > 9);
+        case FIGHTER:
+            return (actor->stats[STRENGTH] > 9);
+        case MAGE:
+            return (actor->stats[INTELLIGENCE] > 9 &&
+                actor->race != DWARF &&
+                actor->race != HALFLING);
+        case THIEF:
+            return (actor->stats[DEXTERITY] > 9);
+        default:
+            return false;
+    }
 }

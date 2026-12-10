@@ -36,12 +36,21 @@ enum Race {
     HUMAN
 };
 
+enum Class {
+    CLERIC,
+    FIGHTER,
+    MAGE,
+    THIEF,
+    ADVENTURER
+};
+
 typedef struct {
     char name[16];
     uint8_t stats[6];
     int8_t mods[6];
 
     enum Race race;
+    enum Class class;
 } Actor;
 
 typedef struct {
