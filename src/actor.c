@@ -96,7 +96,7 @@ static int actor_gen_race(Actor *actor) {
 
 static int actor_gen_class(Actor *actor) {
     enum Class class;
-    uint8_t count;
+    uint8_t count = 0;
 
     for (;;) {
         class = (rand() % 4);

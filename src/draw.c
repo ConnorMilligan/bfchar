@@ -66,7 +66,6 @@ int draw_actor(Actor *actor) {
 
     mvprintw(2, 1, "%s %s", race[actor->race], class[actor->class]);
 
-    (stat_y, stat_x, "Stats");
     mvprintw(stat_y + 1, stat_x + 1, "STR: %d", actor->stats[STRENGTH]);
     mvprintw(stat_y + 2, stat_x + 1, "INT: %d", actor->stats[INTELLIGENCE]);
     mvprintw(stat_y + 3, stat_x + 1, "WIS: %d", actor->stats[WISDOM]);
