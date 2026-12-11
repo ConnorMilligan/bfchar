@@ -1,4 +1,10 @@
 - [x] gender
 - [x] height
 - [x] weight
-- [ ] hair
+- [x] hair
+- [x] eyes
+- [ ] json data rewrite
+- [ ] actor struct rewrite
+- [ ] add arena allocator to context
+- [ ] modualarize actor features
+- [ ] create dynamic bio box with arena

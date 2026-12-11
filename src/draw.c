@@ -52,6 +52,38 @@ static char *weight[] = {
     "portly"
 };
 
+static char *eye_color[] = {
+    "blue",
+    "brown",
+    "green",
+    "grey",
+    "hazel"
+};
+
+static char *hair_color[] = {
+    "black",
+    "blonde",
+    "brown",
+    "ginger",
+    "grey"
+};
+
+static char *hair_length[] = {
+    "bald",
+    "buzzed",
+    "long",
+    "short"
+};
+
+static char *hair_style[] = {
+    "braided",
+    "curly",
+    "messy",
+    "straight",
+    "stringy",
+    "wavy"
+};
+
 int draw_actor(Actor *actor) {
     int stat_x, stat_y;
     int bio_x, bio_y;
@@ -103,6 +135,22 @@ int draw_actor(Actor *actor) {
         actor->height_num,
         weight[actor->weight],
         actor->weight_num);
+
+    mvprintw(bio_y + 2, bio_x, "%s eyes are %s.", 
+        pronoun[actor->gender * 2 + 1], 
+        eye_color[actor->eye_color]);
+
+    if (actor->hair_length == HAIR_BALD) {
+        mvprintw(bio_y + 3, bio_x, "%s %s bald.", 
+        pronoun[actor->gender * 2],
+        subject_tense[actor->gender ? 0 : 1]);
+    } else {
+        mvprintw(bio_y + 3, bio_x, "%s %s, %s hair is %s.", 
+        pronoun[actor->gender * 2 + 1], 
+        hair_length[actor->hair_length],
+        hair_style[actor->hair_style],
+        hair_color[actor->hair_color]);
+    }
 
 
     return 0;

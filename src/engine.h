@@ -4,7 +4,6 @@
 #include <curses.h>
 #include <stdint.h>
 
-
 enum EngineState {
     GAME,
     QUIT,
@@ -66,6 +65,38 @@ enum Weights {
     PORTLY
 };
 
+enum Eye_colors {
+    EYES_BLUE,
+    EYES_BROWN,
+    EYES_GREEN,
+    EYES_GREY,
+    EYES_HAZEL
+};
+
+enum Hair_colors {
+    HAIR_BLACK,
+    HAIR_BLONDE,
+    HAIR_BROWN,
+    HAIR_GINGER,
+    HAIR_GREY
+};
+
+enum Hair_lengths {
+    HAIR_BALD,
+    HAIR_BUZZED,
+    HAIR_LONG,
+    HAIR_SHORT
+};
+
+enum Hair_styles {
+    HAIR_BRAIDED,
+    HAIR_CURLY,
+    HAIR_MESSY,
+    HAIR_STRAIGHT,
+    HAIR_STRINGY,
+    HAIR_WAVY
+};
+
 typedef struct {
     int min;
     int max;
@@ -84,6 +115,12 @@ typedef struct {
     enum Weights weight;
     uint16_t height_num;
     uint16_t weight_num;
+
+    enum Eye_colors eye_color;
+
+    enum Hair_colors hair_color;
+    enum Hair_lengths hair_length;
+    enum Hair_styles hair_style;
 } Actor;
 
 typedef struct {

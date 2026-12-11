@@ -177,6 +177,14 @@ static int actor_gen_body(Actor *actor) {
         * gender_factor[actor->gender]
         * race_factor[actor->race];
     
+    // Eyes
+    actor->eye_color = rand() % 4;
+    
+    // Hair
+    actor->hair_color = rand() % 4;
+    actor->hair_length = rand() % 3;
+    actor->hair_style = rand() % 5;
+    
     return 0;
 }
 
