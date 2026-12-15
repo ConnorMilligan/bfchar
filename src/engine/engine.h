@@ -1,7 +1,7 @@
 #ifndef ENGINE_H
 #define ENGINE_H
 
-#include "core/context.h"
+#include "engine/context.h"
 
 enum ColorPairs {
     CP_WHITE,
