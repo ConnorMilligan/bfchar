@@ -1,4 +1,5 @@
 #include "engine.h"
+#include "core/util.h"
 
 #include <string.h>
 #include <stdlib.h>
