@@ -3,5 +3,7 @@
 
 int eyes_init(Eyes *eyes) {
     eyes->tags = 0;
-    eye_colors = weighted_pick(eye_colors);
+    eyes->color = weighted_pick(&eye_colors);
+
+    return 0;
 }

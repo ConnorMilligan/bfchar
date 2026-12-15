@@ -40,7 +40,3 @@ int util_dice(char* roll) {
 
     return sum;
 }
-
-// int main() {
-//     printf("%d\n", util_dice("3d6"));
-// }

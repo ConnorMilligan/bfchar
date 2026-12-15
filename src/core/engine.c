@@ -1,7 +1,10 @@
 #include "engine.h"
 
+#include "context.h"
+
 #include <time.h>
 #include <stdlib.h>
+#include <curses.h>
 
 int engine_init(Context *ctx) {
     context_init(ctx);

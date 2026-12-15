@@ -1,6 +1,8 @@
 #ifndef EYES_H
 #define EYES_H
 
+#include "core/weights.h"
+
 typedef struct {
     const char *color;
 

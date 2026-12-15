@@ -170,8 +170,15 @@ endif()
 # ---------------------------------------------------------------------------
 # The program
 # ---------------------------------------------------------------------------
-file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.c)
+file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
+    ${CMAKE_SOURCE_DIR}/src/*.c
+    ${CMAKE_SOURCE_DIR}/data/*.c)
 add_executable(${PROJECT_NAME} ${APP_SOURCES})
+# Headers are included relative to src/ (e.g. "core/util.h"); engine.h is also
+# included bare from outside src/core, so that directory is on the path too.
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/src/core)
 target_link_libraries(${PROJECT_NAME} PRIVATE pdcurses)
 if(_gui_app)
     set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE ON)

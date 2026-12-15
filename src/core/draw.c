@@ -1,5 +1,7 @@
 #include "engine.h"
 
+#include <curses.h>
+
 static char *pronoun[] = {
     "They",
     "Their",

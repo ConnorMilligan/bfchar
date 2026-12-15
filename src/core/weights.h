@@ -7,14 +7,14 @@ enum { RARE = 1, UNCOMMON = 5, COMMON = 20 };
 
 typedef struct {
     const char *value;
-    int         weight;
+    int weight;
 } Weighted;
 
 typedef struct {
-    Weighted *list;
-    size_t    size;
+    const Weighted *list;
+    const size_t size;
 } Weighted_List;
 
-const char *weighted_pick(Weighted_List *list);
+const char *weighted_pick(const Weighted_List *list);
 
 #endif // WEIGHTS_H
