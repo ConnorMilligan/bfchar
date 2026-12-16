@@ -3,13 +3,17 @@
 
 #include <stddef.h>
 
-typedef struct {
+typedef struct Block {
     void *data;
-    Block *next;
+
+    size_t used;
+
+    struct Block *prev;
 } Block;
 
 typedef struct {
-    Block data;
+    Block *curr;
+
     size_t block_size;
 
     size_t size;
