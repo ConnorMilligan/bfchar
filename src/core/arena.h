@@ -3,13 +3,9 @@
 
 #include <stddef.h>
 
-typedef struct Block {
-    void *data;
+#define ARENA_DEFAULT_BLOCK_SIZE (1u << 20) //1MB
 
-    size_t used;
-
-    struct Block *prev;
-} Block;
+typedef struct Block Block;
 
 typedef struct {
     Block *curr;

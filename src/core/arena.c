@@ -1,9 +1,14 @@
 #include "arena.h"
 
 #include <stdlib.h>
-#include <memory.h>
 
-#define ARENA_DEFAULT_BLOCK_SIZE (1u << 20) //1MB
+struct Block {
+    char *data;
+
+    size_t used;
+
+    struct Block *prev;
+};
 
 static int arena_grow(Arena *arena) {
     void *ptr;
@@ -21,16 +26,16 @@ static int arena_grow(Arena *arena) {
 
     // Throw the data into there
     *scratch = (Block) {
+        .data = (char *) (scratch + 1),
         .used = 0,
-        .prev = NULL
+        .prev = arena->curr
     };
-    // Let the rest of the allocated block be the data.
-    scratch->data = scratch + 1;
-
 
     // Stick the block in the chain
-    scratch->prev = arena->curr;
     arena->curr = scratch;
+
+    // update size
+    arena->size += arena->block_size;
 
     return 0;
 }
@@ -41,8 +46,8 @@ int arena_init(Arena *arena, size_t min_block_size) {
     block_size = (min_block_size == 0) ? ARENA_DEFAULT_BLOCK_SIZE : min_block_size;
 
     arena->curr = NULL;
-    arena->used = 0;
-    arena->block_size = arena->size = block_size;
+    arena->used = arena->size = 0;
+    arena->block_size = block_size;
 
     // Build the first block of the arena
     return arena_grow(arena);
@@ -69,14 +74,18 @@ void *arena_alloc(Arena *arena, size_t size) {
     if (arena->block_size < size)
         return NULL;
 
-    // Grow the arena if insufficient space
-    if (arena->curr->used + size > arena->block_size) {
-        arena_grow(arena);
-    }
+    // Makes sure the block isn't null
+    if (arena->curr == NULL)
+        return NULL;
 
-    // TODO
-    allocation = arena->ptr + arena->used;
+    // Grow the arena if insufficient space
+    if (arena->curr->used + size > arena->block_size)
+        if (arena_grow(arena) != 0)
+            return NULL;
+
+    allocation = arena->curr->data + arena->curr->used;
     arena->used += size;
+    arena->curr->used += size;
 
     return allocation;
 }
